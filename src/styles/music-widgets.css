@@ -1,0 +1,77 @@
+/* style for MusicDesktopWidget.tsx. */
+@layer components {
+    .desktop-music-track {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .desktop-music-cover {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 46px;
+        height: 46px;
+        overflow: hidden;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #514465, #282435);
+        color: #c9b5ff;
+    }
+
+    .desktop-music-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .desktop-music-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .desktop-music-text strong,
+    .desktop-music-text span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .desktop-music-text strong {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .desktop-music-text span {
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    .desktop-music-error {
+        margin: 0;
+        color: #e8a0a0;
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .desktop-widget .seek-bar {
+        margin-top: 6px;
+        font-size: 9px;
+    }
+
+    .desktop-widget .player-controls {
+        gap: 12px;
+        margin-top: 2px;
+    }
+
+    .desktop-widget .play-button.large {
+        width: 36px;
+        height: 36px;
+    }
+
+    .desktop-widget .volume-control {
+        width: 100%;
+        margin-top: 0;
+    }
+}
