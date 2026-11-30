@@ -1,0 +1,105 @@
+/* style for WeatherDesktopWidget.tsx */
+
+.desktop-weather-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.desktop-weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.desktop-weather-main > svg {
+  color: #d9ba7c;
+  margin-right: 6px;
+}
+
+.desktop-weather-temp {
+  display: block;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.desktop-weather-desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.desktop-weather-place {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.desktop-weather-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 9px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 9px;
+}
+
+.desktop-weather-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.desktop-weather-stats svg {
+  color: var(--accent);
+}
+
+.desktop-weather-next {
+  display: flex;
+  justify-content: space-between;
+}
+
+.desktop-weather-next div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 48px;
+}
+
+.desktop-weather-next span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.desktop-weather-next svg {
+  color: #d9ba7c;
+}
+
+.desktop-weather-next strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.desktop-weather-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.desktop-weather-foot.is-stale {
+  color: #d9ba7c;
+  opacity: 1;
+}

@@ -55,6 +55,13 @@ fn widget_spec(module: &str) -> Option<WidgetSpec> {
             offset_x: 0.0,
             offset_y: 252.0,
         }),
+        // Di bawah widget Notes (tinggi 380 + jarak 16), satu kolom dengannya.
+        "weather" => Some(WidgetSpec {
+            width: 320.0,
+            height: 236.0,
+            offset_x: 296.0,
+            offset_y: 396.0,
+        }),
         _=> None,
     }
 }

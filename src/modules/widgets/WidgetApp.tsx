@@ -4,6 +4,7 @@ import { NotesDesktopWidget } from "./NotesDesktopWidget";
 import { StorageDesktopWidget } from "./StorageDesktopWidget";
 import { SystemDesktopWidget } from "./SystemDesktopWidget";
 import { MusicDesktopWidget } from "./MusicDesktopWidget";
+import { WeatherDesktopWidget } from "./WeatherDesktopWidget";
 
 // Untuk menambah widget baru: buat komponennya, daftarkan di sini, lalu
 // tambahkan ukurannya di `widget_spec` (src-tauri/src/services/widget_window.rs).
@@ -12,6 +13,7 @@ const widgets: Record<string, ComponentType> = {
   notes: NotesDesktopWidget,
   storage: StorageDesktopWidget,
   music: MusicDesktopWidget,
+  weather: WeatherDesktopWidget,
 };
 
 export function WidgetApp({ moduleId }: { moduleId: string }) {

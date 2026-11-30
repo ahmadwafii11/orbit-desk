@@ -12,6 +12,7 @@ import { PlacePicker } from "./PlacePicker";
 import { WeatherDetails } from "./WeatherDetails";
 
 import { SectionHeading } from "../../components/layout/SectionHeading";
+import { PinWidgetButton } from "../../components/widget/PinWidgetButton";
 
 export function Weather() {
   useWeatherSync();
@@ -45,6 +46,8 @@ export function Weather() {
         subtitle="Your local weather at a glance."
         action={
           <div className="heading-actions">
+            <PinWidgetButton moduleId="weather" />
+            
             <button
               className="weather-button"
               onClick={() => void refresh(code, true)}
