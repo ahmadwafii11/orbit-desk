@@ -1,0 +1,1 @@
+Untuk data wilayah (region) dapat diambil melalui repository [ini](https://github.com/ahmadwafii11/open-data-public/tree/main/Kode_Desa_Kel_Prov_Jatim_Kemendagri_2022)
