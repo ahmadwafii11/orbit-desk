@@ -38,11 +38,14 @@ pnpm add lucide-react \
 pnpm add react-router-dom \
 pnpm add zustand
 pnpm add @tauri-apps/plugin-dialog
+pnpm add @tauri-apps/plugin-autostart
 cd src-tauri, 
 cargo add tauri-plugin-dialog
 cargo add rodio
 cargo add lofty
 cargo add ureq
+cargo add tauri-plugin-autostart
+cargo add tauri --features tray-icon
 
 ## Menjalankan Tauri App
 pnpm tauri dev
