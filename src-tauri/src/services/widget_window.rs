@@ -7,9 +7,22 @@ use tauri::{
     WebviewUrl, 
     WebviewWindow,
     WebviewWindowBuilder,
+    WindowEvent,
 };
+use std::sync::Arc;
 
 use crate::core::error::AppError;
+use crate::services::{
+    settings_rules::{
+        self,
+        Rect,
+    },
+    settings_service::SettingsService,
+    widget_positions::{
+        Pos,
+        WidgetPositions,
+    }
+};
 
 // Jarak widget dari tepi kanan-atas layar saat pertama dibuka (pixel logic).
 const SCREEN_MARGIN_X: f64 = 24.0;
@@ -82,6 +95,48 @@ fn top_right_position(app: &AppHandle, spec: &WidgetSpec) -> Option<(f64, f64)> 
     ))
 }
 
+// Posisi tersimpan (piksel fisik) yang masih ada di layar, diubah ke koordinat logis untuk builder. 
+// `None` apabila tidak ada atau layarnya sudah tidak ada (monitor dicabut, resolusi diubah).
+fn saved_position(app: &AppHandle, module: &str) -> Option<(f64, f64)> {
+    let pos = app.try_state::<Arc<WidgetPositions>>()?.get(module)?;
+    let monitors = app.available_monitors().ok()?;
+
+    let rects: Vec<Rect> = monitors
+        .iter()
+        .map(|m| {
+            (
+                m.position().x,
+                m.position().y,
+                m.size().width,
+                m.size().height,
+            )
+        })
+        .collect();
+
+    let index = settings_rules::visible_on_screen(pos.x, pos.y, &rects)?;
+    let scale = monitors[index].scale_factor();
+
+    Some((pos.x as f64 / scale, pos.y as f64 / scale))
+}
+
+// Mencatat posisi widget saat digeser, dan akan menyimpan posisi widget tersebut saat akan ditutup (close widget).
+fn track_position(window: &WebviewWindow, app: &AppHandle, module: &str) {
+    let app = app.clone();
+    let module = module.to_string();
+
+    window.on_window_event(move |event| {
+        let Some(positions) = app.try_state::<Arc<WidgetPositions>>() else {
+            return;
+        };
+
+        match event {
+            WindowEvent::Moved(pos) => positions.record(&module, Pos { x: pos.x, y: pos.y }),
+            WindowEvent::Destroyed => positions.flush(),
+            _ => {}
+        }
+    });
+}
+
 // Membuka widget untuk `module`
 // Jika sudah terbuka, cukup ditampilkan lagi.
 pub fn open(app: &AppHandle, module: &str) -> Result<(), AppError> {
@@ -106,11 +161,29 @@ pub fn open(app: &AppHandle, module: &str) -> Result<(), AppError> {
         .visible_on_all_workspaces(true)
         .focused(false);
 
-    if let Some((x, y)) = top_right_position(app, &spec) {
+    // Pengaturan bisa belum ada (misalnya akan dipanggil sebelum setup selesai).
+    let widgets = app
+        .try_state::<Arc<SettingsService>>()
+        .map(|settings| settings.get().widgets)
+        .unwrap_or_default();
+
+    let remembered = if widgets.remember_positions {
+        saved_position(app, module)
+    } else {
+        None
+    };
+
+    if let Some((x, y)) = remembered.or_else(|| top_right_position(app, &spec)) {
         builder = builder.position(x, y);
     }
 
-    builder.build()?;
+    let window = builder.build()?;
+
+    if widgets.default_floating {
+        set_layer(&window, true)?;
+    }
+    track_position(&window, app, module);
+
     Ok(())
 }
 
