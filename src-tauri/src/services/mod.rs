@@ -14,3 +14,4 @@ pub mod weather_service;
 pub mod settings_rules;
 pub mod settings_service;
 pub mod tray;
+pub mod widget_positions;
