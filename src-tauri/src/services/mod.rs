@@ -12,3 +12,4 @@ pub mod bmkg_client;
 pub mod weather_calc;
 pub mod weather_service;
 pub mod settings_rules;
+pub mod settings_service;
