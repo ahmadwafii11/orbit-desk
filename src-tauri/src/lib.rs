@@ -12,6 +12,8 @@ use std::{
     path::PathBuf,
 };
 
+use crate::services::tray;
+
 use services::{
     system_monitor::SystemMonitor,
     notes_service::NotesService,
@@ -19,6 +21,10 @@ use services::{
     music_service::MusicService,
     weather_service::WeatherService,
     wilayah_index::WilayahIndex,
+    tray::TrayState,
+    settings_service::SettingsService,
+    widget_positions::WidgetPositions,
+    widget_window,
 };
 use repositories::{
     notes_repository::NotesRepository,
@@ -36,7 +42,12 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            Some(vec!["--autostart"]),
+        ))
         .manage(SystemMonitor::new())
+        .manage(TrayState::default())
         .setup(|app| {
             // Folder data app
             // Misalnya ~/.local/share/<identifier>/ di Linux.
@@ -81,7 +92,52 @@ pub fn run() {
             )?;
             app.manage(Arc::new(weather));
 
+            // Pengaturan dan posisi widget harus ada sebelum widget pertama dibuka.
+            let settings = Arc::new(SettingsService::new(JsonFile::new(
+                data_dir.join("settings.json"),
+            ))?);
+            app.manage(Arc::clone(&settings));
+            app.manage(Arc::new(WidgetPositions::new(JsonFile::new(
+                data_dir.join("widget-positions.json"),
+            ))));
+
+            tray::setup(app.handle(), &app.state::<TrayState>());
+
+            // Dijalankan otomatis saat login: cukup widget-nya yang muncul,
+            // jendela utama disembunyikan ke tray (bila ada).
+            let autostarted = std::env::args().any(|a| a == "--autostart");
+            if autostarted && app.state::<TrayState>().is_ready() {
+                if let Some(main) = app.get_webview_window("main") {
+                    let _ = main.hide();
+                }
+            }
+
+            for module in settings.get().widgets.auto_open {
+                if let Err(error) = widget_window::open(app.handle(), &module) {
+                    eprintln!("widget {module} tidak bisa dibuka otomatis: {error}");
+                }
+            }
+
             Ok(())
+        })
+        // Tutup jendela utama -> sembunyikan ke tray, bila diminta dan tray ada.
+        .on_window_event(|window, event| {
+            if window.label() != "main" {
+                return;
+            }
+
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                let app = window.app_handle();
+                let tray_ready = app.state::<TrayState>().is_ready();
+                let close_to_tray = app
+                    .try_state::<Arc<SettingsService>>()
+                    .is_some_and(|s| s.get().general.close_to_tray);
+
+                if tray_ready && close_to_tray {
+                    api.prevent_close();
+                    let _ = window.hide();
+                }
+            }
         })
         .invoke_handler(tauri::generate_handler![
             commands::system::get_system_info,
@@ -89,6 +145,7 @@ pub fn run() {
             commands::widget::open_widget,
             commands::widget::close_widget,
             commands::widget::set_widget_layer,
+            commands::widget::widget_layer,
             commands::notes::list_notes,
             commands::notes::create_note,
             commands::notes::save_note,
@@ -122,6 +179,10 @@ pub fn run() {
             commands::weather::wilayah_info,
             commands::weather::wilayah_children,
             commands::weather::wilayah_search,
+            commands::settings::settings_get,
+            commands::settings::settings_set,
+            commands::settings::tray_available,
+            commands::settings::app_quit,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");  
