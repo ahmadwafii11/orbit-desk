@@ -25,3 +25,9 @@ pub fn close_widget(window: WebviewWindow) -> Result<(), AppError> {
 pub fn set_widget_layer(window: WebviewWindow, floating: bool) -> Result<(), AppError> {
     widget_window::set_layer(&window, floating)
 }
+
+// Apakah widget yang memanggil ini sedang di lapisan atas (mengambang).
+#[tauri::command]
+pub fn widget_layer(window: WebviewWindow) -> Result<bool, AppError> {
+    Ok(window.is_always_on_top()?)
+}
