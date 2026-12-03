@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
 import type { SystemInfo, SystemStats } from "../types";
+import { useSettingsStore } from "../stores/settingsStore";
 
 /** Jumlah titik riwayat yang disimpan untuk grafik sparkline. */
 export const HISTORY_LENGTH = 40;
-
-const DEFAULT_INTERVAL_MS = 2000;
 
 function errorMessage(error: unknown): string {
   // Di luar Tauri (misalnya `pnpm dev` di browser biasa) invoke() akan gagal.
@@ -29,11 +28,13 @@ function pushHistory(history: number[], value: number): number[] {
  * - Polling dilewati saat jendela tersembunyi untuk menghemat CPU.
  * - Polling berhenti otomatis saat komponen di-unmount.
  */
-export function useSystemStats(intervalMs = DEFAULT_INTERVAL_MS) {
+export function useSystemStats(intervalOverrideMs?: number) {
   const [stats, setStats] = useState<SystemStats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cpuHistory, setCpuHistory] = useState<number[]>([]);
   const [memoryHistory, setMemoryHistory] = useState<number[]>([]);
+  const configuredMs = useSettingsStore((s) => s.settings.system.refreshMs);
+  const intervalMs = intervalOverrideMs ?? configuredMs;
 
   useEffect(() => {
     let cancelled = false;
