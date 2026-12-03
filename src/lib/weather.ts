@@ -136,8 +136,40 @@ export function summarizeDays(snapshot: WeatherSnapshot, nowMs: number): DaySumm
 // Pemformatan
 // ---------------------------------------------------------------------------
 
-export function formatTemp(value: number | null): string {
-  return value === null ? "--" : `${Math.round(value)}°`;
+export type TempUnit = "c" | "f";
+export type WindUnit = "kmh" | "ms" | "kn";
+
+// Data akan selalu disimpan dalam °C dan km/jam; 
+// Konversi hanya saat ditampilkan
+export function convertTemp(celsius: number, unit: TempUnit): number {
+  return unit === "f" ? (celsius * 9) / 5 + 32 : celsius;
+}
+
+export function tempSuffix(unit: TempUnit): string {
+  return unit === "f" ? "F" : "C";
+}
+
+// 30.6 -> "31°" (atau "87°" dalam °F).
+export function formatTemp(value: number | null, unit: TempUnit = "c"): string {
+  return value === null ? "--" : `${Math.round(convertTemp(value, unit))}°`;
+}
+
+const WIND_LABELS: Record<WindUnit, string> = { kmh: "km/h", ms: "m/s", kn: "kn" };
+
+export function windLabel(unit: WindUnit): string {
+  return WIND_LABELS[unit];
+}
+
+export function convertWind(kmh: number, unit: WindUnit): number {
+  if (unit === "ms") return kmh / 3.6;
+  if (unit === "kn") return kmh / 1.852;
+  return kmh;
+}
+
+// 7.5 km/jam -> "7.5 km/h", "2.1 m/s", atau "4.0 kn"
+export function formatWind(kmh: number | null, unit: WindUnit = "kmh"): string {
+  const label = WIND_LABELS[unit];
+  return kmh === null ? `-- ${label}` : `${convertWind(kmh, unit).toFixed(1)} ${label}`;
 }
 
 export function formatNumber(value: number | null, unit: string, digits = 0): string {
