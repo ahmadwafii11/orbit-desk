@@ -7,19 +7,23 @@ import {
 } from "lucide-react";
 
 import { WeatherIcon } from "../weather/WeatherIcon";
+
+import { useWeatherUnits } from "../../hooks/useWeatherUnits";
 import { useNow, useWeatherSync } from "../../hooks/useWeatherSync";
+import { activeCode, useWeatherStore } from "../../stores/weatherStore";
+
 import {
     agoText,
     currentSlot,
     formatNumber,
     formatTemp,
+    formatWind,
     isNight,
     localClock,
     placeTitle,
     slotDescription,
     upcomingSlots,
 } from "../../lib/weather";
-import { activeCode, useWeatherStore } from "../../stores/weatherStore";
 
 import { DesktopWidgetFrame } from "../../components/widget/DesktopWidgetFrame";
 
@@ -31,6 +35,7 @@ import { DesktopWidgetFrame } from "../../components/widget/DesktopWidgetFrame";
 export function WeatherDesktopWidget() {
     useWeatherSync();
     const now = useNow();
+    const { tempUnit, windUnit } = useWeatherUnits();
 
     const code = useWeatherStore(activeCode);
     const loadState = useWeatherStore((s) => s.loadState);
@@ -63,7 +68,7 @@ export function WeatherDesktopWidget() {
             <DesktopWidgetFrame title="WEATHER">
                 <div className="desktop-weather-main">
                     <div>
-                        <strong className="desktop-weather-temp">{formatTemp(slot.tempC)}</strong>
+                        <strong className="desktop-weather-temp">{formatTemp(slot.tempC, tempUnit)}</strong>
                         <span className="desktop-weather-desc">{slotDescription(slot) ?? ""}</span>
                     </div>
 
@@ -84,10 +89,10 @@ export function WeatherDesktopWidget() {
                         <Droplets size={12} /> {formatNumber(slot.humidity, "%")}
                     </span>
                     <span>
-                        <Wind size={12} /> {formatNumber(slot.windKmh, "km/h")}
+                        <Wind size={12} /> {formatWind(slot.windKmh, windUnit)}
                     </span>
                     <span>
-                        <Thermometer size={12} /> {formatTemp(slot.feelsLikeC)}
+                        <Thermometer size={12} /> {formatTemp(slot.feelsLikeC, tempUnit)}
                     </span>
                 </div>
 
@@ -101,7 +106,7 @@ export function WeatherDesktopWidget() {
                                 size={15}
                                 strokeWidth={1.4}
                             />
-                            <strong>{formatTemp(s.tempC)}</strong>
+                            <strong>{formatTemp(s.tempC, tempUnit)}</strong>
                         </div>
                     ))}
                 </div>
