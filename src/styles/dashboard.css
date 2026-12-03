@@ -1,0 +1,120 @@
+/* style for Deshboard.tsx */
+@layer components {
+    .date-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    .widget-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    /* Weather widget */
+
+    .weather-widget {
+        min-height: 126px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .weather-main h2 {
+        font-size: 30px;
+    }
+
+    .weather-main p {
+        margin: 2px 0;
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    .weather-main > svg {
+        color: #d7b77e;
+        margin-right: 10px;
+    }
+
+    /* Storage widget */
+
+    .storage-widget {
+        min-height: 126px;
+    }
+
+    .storage-progress {
+        height: 4px;
+        margin-top: 13px;
+        border-radius: 10px;
+        background: #35353d;
+        overflow: hidden;
+    }
+
+    .storage-progress span {
+        display: block;
+        width: 0%;
+        height: 100%;
+        background: var(--accent);
+    }
+
+    /* Music & notes widget */
+
+    .music-widget,
+    .notes-widget {
+        min-height: 139px;
+    }
+
+    .music-preview {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .notes-preview {
+        min-height: 32px;
+        color: #d3d3d9;
+        font-size: 12px;
+    }
+
+    /* Quick access */
+
+    .quick-actions {
+        margin-top: 18px;
+    }
+
+    .quick-action-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .quick-action-list button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: #b5b5bf;
+        font-size: 10px;
+        transition: 0.2s;
+    }
+
+    .quick-action-list button:hover {
+        color: white;
+        background: var(--surface-hover);
+    }
+
+    @media (max-width: 520px) {
+        .widget-grid {
+        gap: 8px;
+        }
+    }
+}

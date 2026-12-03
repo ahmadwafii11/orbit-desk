@@ -17,3 +17,4 @@
 @import "./weather.css";                 /* style for Weather.tsx                              */
 @import "./weather-widget.css";          /* style for WeatherDesktopWidget.tsx                 */
 @import "./settings.css";                /* style for Settings.tsx                             */
+@import "./dashboard.css";               /* style for Dashboard.tsx                            */
