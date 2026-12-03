@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Layers, X } from "lucide-react";
@@ -24,6 +24,14 @@ export function DesktopWidgetFrame({
   interactive = false,
 }: DesktopWidgetFrameProps) {
   const [floating, setFloating] = useState(false);
+
+  // Lapisan awal yang ditentukan dari sisi Rust (misalnya dari Settings > Widgets); 
+  // jadi tanyakan keadaan sebenarnya jendela ini, bukan menebak.
+  useEffect(() => {
+    invoke<boolean>("widget_layer")
+      .then(setFloating)
+      .catch(() => {});
+  }, []);
 
   const toggleLayer = () => {
     const next = !floating;
