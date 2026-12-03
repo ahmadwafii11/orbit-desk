@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { useSettingsStore } from "../stores/settingsStore";
 import { useWeatherStore } from "../stores/weatherStore";
-
-// Memeriksa secara berkala. 
-// Backend hanya dapat menghubungi api BMKG apabila cache sudah melewati waktu selama 30 menit.
-const REFRESH_INTERVAL_MS = 10 * 60 * 1000;
 
 /**
  * Memasang di beberapa komponen yang akan menampilkan cuaca: 
@@ -13,15 +10,19 @@ const REFRESH_INTERVAL_MS = 10 * 60 * 1000;
  * dan saat jendela kembali difokuskan.
  */
 export function useWeatherSync() {
+  // Jeda refresh melalui Settings > Weather.
+  // Backend tetap hanya menghubungi BMKG apabila cache sudah melewati masa waktu 30 menit.
+  const refreshMinutes = useSettingsStore((s) => s.settings.weather.refreshMinutes);
   useEffect(() => {
     const state = useWeatherStore.getState();
     void (state.loadState === "ready" ? state.refresh(null, false) : state.load());
 
     const refresh = () => {
-      void useWeatherStore.getState().refresh(null, false);
+      const store = useWeatherStore.getState();
+      void store.reloadPlaces().then(() => useWeatherStore.getState().refresh(null, false));
     };
 
-    const timer = window.setInterval(refresh, REFRESH_INTERVAL_MS);
+    const timer = window.setInterval(refresh, refreshMinutes);
     window.addEventListener("focus", refresh);
 
     return () => {
