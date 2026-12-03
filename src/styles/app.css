@@ -13,7 +13,7 @@
         --border: rgba(255, 255, 255, 0.075);
         --text: #f4f4f5;
         --muted: #85858f;
-        --accent: #b8a1ff;
+        --accent: var(--user-accent, #b8a1ff);
 
         width: 100%;
         min-height: 100vh;
