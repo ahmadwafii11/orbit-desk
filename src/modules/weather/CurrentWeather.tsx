@@ -1,5 +1,6 @@
 import { AlertTriangle, MapPin } from "lucide-react";
 
+import { useWeatherUnits } from "../../hooks/useWeatherUnits";
 import { WeatherResult } from "../../types";
 import { WeatherIcon } from "./WeatherIcon";
 import {
@@ -11,6 +12,7 @@ import {
   placeSubtitle,
   placeTitle,
   slotDescription,
+  tempSuffix,
 } from "../../lib/weather";
 
 interface CurrentWeatherProps {
@@ -20,6 +22,7 @@ interface CurrentWeatherProps {
 
 // Kartu utama (main utama card) "CURRENT WEATHER".
 export function CurrentWeather({ result, nowMs }: CurrentWeatherProps) {
+  const { tempUnit } = useWeatherUnits();
   const { snapshot, stale, error } = result;
   const slot = currentSlot(snapshot.slots, nowMs);
   if (!slot) return null;
@@ -32,17 +35,14 @@ export function CurrentWeather({ result, nowMs }: CurrentWeatherProps) {
       <div className="widget weather-detail">
         <div className="weather-detail-main">
           <p className="widget-label">CURRENT WEATHER</p>
-          <h2>{formatTemp(slot.tempC)}C</h2>
-          <p className="weather-desc">
-            {slotDescription(slot) ?? "No description"}
-          </p>
-          {slot.feelsLikeC !== null &&
-            slot.tempC !== null &&
-            Math.abs(slot.feelsLikeC - slot.tempC) >= 1 && (
-              <p className="weather-feels">
-                Feels like {formatTemp(slot.feelsLikeC)}
-              </p>
-            )}
+          <h2>
+            {formatTemp(slot.tempC, tempUnit)}
+            {tempSuffix(tempUnit)}
+          </h2>
+          <p className="weather-desc">{slotDescription(slot) ?? "No description"}</p>
+          {slot.feelsLikeC !== null && slot.tempC !== null && Math.abs(slot.feelsLikeC - slot.tempC) >= 1 && (
+            <p className="weather-feels">Feels like {formatTemp(slot.feelsLikeC, tempUnit)}</p>
+          )}
 
           <span className="location-label">
             <MapPin size={11} /> {placeTitle(snapshot.place)}
@@ -62,8 +62,7 @@ export function CurrentWeather({ result, nowMs }: CurrentWeatherProps) {
         <p className={`weather-updated${stale ? " is-stale" : ""}`}>
           {stale ? (
             <>
-              <AlertTriangle size={11} /> Offline data, updated{" "}
-              {agoText(snapshot.fetchedAt, nowMs)}
+              <AlertTriangle size={11} /> Offline data, updated {agoText(snapshot.fetchedAt, nowMs)}
               {error ? ` (${error})` : ""}
             </>
           ) : (

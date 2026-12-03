@@ -10,8 +10,10 @@ import {
   Wind,
 } from "lucide-react";
 
+import { useWeatherUnits } from "../../hooks/useWeatherUnits";
+
 import type { Slot, WeatherSnapshot } from "../../types";
-import { formatNumber, formatTemp, humidityScale, localClock, localDate, rainText, visibilityText, windFromText, windScale } from "../../lib/weather";
+import { formatNumber, formatTemp, formatWind, humidityScale, localClock, localDate, rainText, tempSuffix, visibilityText, windFromText, windScale } from "../../lib/weather";
 
 interface WeatherDetailsProps {
   slot: Slot;
@@ -21,6 +23,7 @@ interface WeatherDetailsProps {
 
 // Kisi rincian: kelembapan, angin, dan info tambahan.
 export function WeatherDetails({ slot, snapshot, nowMs }: WeatherDetailsProps) {
+  const { tempUnit, windUnit } = useWeatherUnits();
   const sun = snapshot.sun.find((s) => s.date === localDate(nowMs, snapshot.utcOffsetS));
 
   return (
@@ -36,7 +39,7 @@ export function WeatherDetails({ slot, snapshot, nowMs }: WeatherDetailsProps) {
         <div className="widget">
           <Wind size={19} />
           <span>Wind speed</span>
-          <strong>{formatNumber(slot.windKmh, "km/h", 1)}</strong>
+          <strong>{formatWind(slot.windKmh, windUnit)}</strong>
           <small className="wind-line">
             {slot.windDeg !== null && (
               <ArrowUp
@@ -52,7 +55,10 @@ export function WeatherDetails({ slot, snapshot, nowMs }: WeatherDetailsProps) {
         <div className="widget">
           <Thermometer size={19} />
           <span>Feels like</span>
-          <strong>{formatTemp(slot.feelsLikeC)}C</strong>
+          <strong>
+            {formatTemp(slot.feelsLikeC, tempUnit)}
+            {tempSuffix(tempUnit)}
+          </strong>
           <small>Estimated from heat and humidity</small>
         </div>
 

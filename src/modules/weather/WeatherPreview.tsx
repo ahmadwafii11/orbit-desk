@@ -1,4 +1,6 @@
+import { useWeatherUnits } from "../../hooks/useWeatherUnits";
 import { useNow, useWeatherSync } from "../../hooks/useWeatherSync";
+
 import { activeCode, useWeatherStore } from "../../stores/weatherStore";
 import { currentSlot, formatTemp, isNight, slotDescription } from "../../lib/weather";
 
@@ -8,6 +10,7 @@ import { WeatherIcon } from "./WeatherIcon";
 export function WeatherPreview() {
   useWeatherSync();
   const now = useNow();
+  const { tempUnit } = useWeatherUnits();
 
   const code = useWeatherStore(activeCode);
   const result = useWeatherStore((s) => (code ? s.results[code] : undefined));
@@ -38,7 +41,7 @@ export function WeatherPreview() {
     <>
       <div className="weather-main">
         <div>
-          <h2>{formatTemp(slot.tempC)}</h2>
+          <h2>{formatTemp(slot.tempC, tempUnit)}</h2>
           <p>{slotDescription(slot) ?? ""}</p>
         </div>
 

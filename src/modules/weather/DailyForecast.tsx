@@ -1,3 +1,5 @@
+import { useWeatherUnits } from "../../hooks/useWeatherUnits";
+
 import type { WeatherSnapshot } from "../../types";
 import { WeatherIcon } from "./WeatherIcon";
 import { formatTemp, summarizeDays } from "../../lib/weather";
@@ -9,6 +11,7 @@ interface DailyForecastProps {
 
 // Ringkasan per hari (BMKG memberi 3 hari).
 export function DailyForecast({ snapshot, nowMs }: DailyForecastProps) {
+  const { tempUnit } = useWeatherUnits();
   const days = summarizeDays(snapshot, nowMs);
   if (days.length === 0) return null;
 
@@ -25,7 +28,7 @@ export function DailyForecast({ snapshot, nowMs }: DailyForecastProps) {
               <span className="daily-desc">{day.desc ?? ""}</span>
               <span className="daily-rain">{day.rainMm >= 0.1 ? `${day.rainMm.toFixed(1)} mm` : ""}</span>
               <span className="daily-temp">
-                {formatTemp(day.minC)} <small>/</small> {formatTemp(day.maxC)}
+                {formatTemp(day.minC, tempUnit)} <small>/</small> {formatTemp(day.maxC, tempUnit)}
               </span>
             </div>
           ))}
