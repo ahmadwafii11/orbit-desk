@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Music2,
   NotebookPen,
+  Settings2,
 } from "lucide-react";
 
 import { Dashboard } from "./dashboard/Dashboard";
@@ -13,6 +14,7 @@ import { Weather } from "./weather/Weather";
 import { Music } from "./music/Music";
 import { Notes } from "./notes/Notes";
 import { System } from "./system/System";
+import { Settings } from "./settings/Settings";
 import { ModuleDefinition, ModuleId } from "../types";
 
 // Untuk menambah modul baru (News, Football, dst.):
@@ -26,6 +28,7 @@ export const modules: ModuleDefinition[] = [
   { id: "music", label: "Music", icon: Music2, component: Music },
   { id: "notes", label: "Notes", icon: NotebookPen, component: Notes },
   { id: "system", label: "System", icon: Activity, component: System },
+  { id: "settings", label: "Settings", icon: Settings2, component: Settings },
 ];
 
 export const moduleMap = Object.fromEntries(
