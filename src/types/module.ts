@@ -7,7 +7,8 @@ export type ModuleId =
  | "weather"
  | "music"
  | "notes"
- | "system";
+ | "system"
+ | "settings";
  
  export interface ModuleDefinition {
     id: ModuleId;

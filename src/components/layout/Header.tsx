@@ -4,6 +4,7 @@ import { useAppStore } from "../../stores/appStores";
 import { Icon } from "./Icon";
 
 export function Header() {
+    const activeModule = useAppStore((s) => s.activeModule);
     const setActiveModule = useAppStore((s) => s.setActiveModule);
 
     return(
@@ -23,7 +24,9 @@ export function Header() {
                         <button
                             className="icon-button"
                             title="Settings"
-                            onClick={() => setActiveModule("system")}
+                            aria-label="Settings"
+                            aria-current={activeModule === "settings" ? "page" : undefined}
+                            onClick={() => setActiveModule("settings")}
                         >
                             <Settings2 size={17}/>
                         </button>

@@ -10,6 +10,10 @@ export function ModuleNav() {
   const activeIndex = modules.findIndex((m) => m.id === activeModule);
 
   const navigate = (direction: number) => {
+    if (activeIndex < 0) {
+      setActiveModule(modules[0].id);
+      return;
+    }
     const next = (activeIndex + direction + modules.length) % modules.length;
     setActiveModule(modules[next].id);
   };
