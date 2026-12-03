@@ -15,7 +15,7 @@
   .desktop-widget {
     /* Token warna disalin karena widget tidak dirender di dalam .orbit-app */
     --muted: #85858f;
-    --accent: #b8a1ff;
+    --accent: var(--user-accent, #b8a1ff);
     --border: rgba(255, 255, 255, 0.075);
 
     position: relative;
@@ -28,7 +28,7 @@
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
-    background: rgba(16, 16, 18, 0.88);
+    background: rgba(16, 16, 18, var(--widget-opacity, 0.88));
     color: #f4f4f5;
     user-select: none;
   }
