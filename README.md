@@ -1,5 +1,16 @@
 # Orbit Desk
 
+![Orbit Desk dashboard](docs/screenshots/1.png)
+
+<p align="center">
+  <img src="docs/screenshots/2.png" alt="Storage module" width="49%">
+  <img src="docs/screenshots/3.png" alt="Weather module" width="49%">
+  <img src="docs/screenshots/4.png" alt="Music module" width="49%">
+  <img src="docs/screenshots/5.png" alt="Notes module" width="49%">
+  <img src="docs/screenshots/6.png" alt="System module" width="49%">
+  <img src="docs/screenshots/7.png" alt="Settings module" width="49%">
+  <img src="docs/screenshots/widgets.png" alt="Desktop widgets" width="49%">
+</p>
 A lightweight desktop companion built with Tauri, React and Rust. Orbit Desk puts the things you check all day (weather, notes, files, music and system stats) in one small app, and lets you pin any of them to your desktop as a transparent widget.
 
 It is designed to be gentle on memory, so it stays comfortable on older machines (it is developed on a 4 GB RAM laptop).
