@@ -1,9 +1,12 @@
 [package]
 name = "orbit-desk"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+description = "A lightweight desktop companion with weather, notes, files, music and system widgets"
+authors = ["Ahmad Wafi Fathurrahman"]
 edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ahmadwafii11/orbit-desk"
+readme = "../README.md"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
