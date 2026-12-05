@@ -1,4 +1,21 @@
-# Orbit Desk
+<div align="center">
+  <img src="public/logo_orbit_desk.png" alt="Orbit Desk Logo" width="120" />
+
+  <h1>Orbit Desk</h1>
+
+  <p>
+    <strong>All-in-one modular desktop workspace &amp; dashboard utility.</strong>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Version-0.1.0--alpha-blue" alt="Version" />
+    <img src="https://img.shields.io/badge/status-pre--release-f59e0b?style=flat-square" alt="Status" />
+    <img src="https://img.shields.io/badge/license-GPL--3.0-green" alt="License" />
+    <img src="https://img.shields.io/badge/-Linux-grey?logo=linux" alt="Platform" />
+  </p>
+</div>
+
+<br />
 
 ![Orbit Desk dashboard](docs/screenshots/1.png)
 
@@ -11,6 +28,7 @@
   <img src="docs/screenshots/7.png" alt="Settings module" width="49%">
   <img src="docs/screenshots/widgets.png" alt="Desktop widgets" width="49%">
 </p>
+
 A lightweight desktop companion built with Tauri, React and Rust. Orbit Desk puts the things you check all day (weather, notes, files, music and system stats) in one small app, and lets you pin any of them to your desktop as a transparent widget.
 
 It is designed to be gentle on memory, so it stays comfortable on older machines (it is developed on a 4 GB RAM laptop).
