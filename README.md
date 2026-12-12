@@ -108,7 +108,7 @@ Forecasts come from the public API of **BMKG** (Badan Meteorologi, Klimatologi, 
 
 ### Region data
 
-To pick a location, Orbit Desk needs a list of administrative regions (province, city/regency, district, village) with BMKG's level-IV codes. Each province is one JSON file placed in `src-tauri/resources/wilayah/`; adding a province means adding a file, with no code changes.
+To pick a location, Orbit Desk needs a list of administrative regions (province, city/regency, district, village) with BMKG's level-IV codes. Each province is one JSON file placed in `src-tauri/resources/region_data/`; adding a province means adding a file, with no code changes.
 
 Coverage in this release is **incomplete**: only part of East Java is included so far. Contributions of other provinces are very welcome; see [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-province) for the file format.
 
@@ -131,7 +131,7 @@ src-tauri/               Rust backend
   src/commands/          Tauri commands called by the frontend
   src/repositories/      Atomic JSON persistence
   src/tests/             Unit tests
-  resources/wilayah/     Region data files
+  resources/region_data/ Region data files
 ```
 
 ## Known limitations

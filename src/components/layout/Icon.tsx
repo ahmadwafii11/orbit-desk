@@ -10,7 +10,7 @@ export function Icon({ size = 29 }: IconProps) {
         <>
             <img 
                 className="app-icon"
-                src="/orbit_desk_hd3.png" 
+                src="/logo_orbit_desk.png" 
                 width={size}
                 height={size}
                 alt="Orbit Desk" 

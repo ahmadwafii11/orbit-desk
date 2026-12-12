@@ -63,7 +63,7 @@ On the frontend each module lives in `src/modules/<name>/`, state lives in `src/
 
 ## Adding a province
 
-Region files power the Weather location picker. Each province is one JSON file in `src-tauri/resources/wilayah/`, for example `jatim_wilayah.json`. No code changes are needed.
+Region files power the Weather location picker. Each province is one JSON file in `src-tauri/resources/region_data/`, for example `jatim_wilayah.json`. No code changes are needed.
 
 ### Format
 

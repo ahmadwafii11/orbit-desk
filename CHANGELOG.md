@@ -14,7 +14,7 @@ First public release. Developed and tested on Linux.
 
 - **Dashboard** with a preview card for each module.
 - **Weather** module backed by the BMKG public API: current weather, humidity, wind speed and direction, feels-like, rainfall, cloud cover, visibility, sunrise and sunset, an hourly strip (3-hour steps) and a 3-day outlook. Up to 10 saved locations with a default, cached results with offline fallback, and a location picker with search and drill-down browsing.
-- **Region data loader** that reads one JSON file per province from `src-tauri/resources/wilayah/`, skips malformed entries and reports data issues in the location picker.
+- **Region data loader** that reads one JSON file per province from `src-tauri/resources/region_data/`, skips malformed entries and reports data issues in the location picker.
 - **Music** module for local audio files: library scan, queue, shuffle, repeat, seek, volume, tags and cover art.
 - **Notes** module with local, atomically saved notes.
 - **Storage** module for keeping files and folders either as copies or as links, with open-with-default-app support.
