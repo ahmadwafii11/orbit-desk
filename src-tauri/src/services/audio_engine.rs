@@ -14,8 +14,7 @@ use std::{
 
 use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player};
 
-// Seberapa sering thread memeriksa apakah lagu sudah selesai dan memperbarui posisi.
-const TICK: Duration = Duration::from_millis(200);
+const TICK: Duration = Duration::from_millis(200); // Seberapa sering thread memeriksa apakah lagu sudah selesai dan memperbarui posisi.
 
 pub enum EngineEvent {
     Ended(u64), // Lagu dengan generasi ini selesai diputar sampai habis.
@@ -74,8 +73,8 @@ impl AudioEngine {
             .map_err(|_| "Pemutar audio berhenti bekerja".to_string())
     }
 
-    /// Memutar `path` dari awal. 
-    /// Mengembalikan nomor generasi lagu ini.
+    // Memutar `path` dari awal. 
+    // Mengembalikan nomor generasi lagu ini.
     pub fn play(&self, path: &Path, volume: f32) -> Result<u64, String> {
         let (reply, answer) = mpsc::channel();
         self.send(Command::Play {

@@ -16,7 +16,7 @@ const SAVE_LABELS: Record<SaveState, string> = {
   error: "Save failed. Will retry on next edit",
 };
 
-/** Pasang dengan `key={note.id}` agar state lokal di-reset tiap ganti catatan. */
+// Pasang dengan `key={note.id}` agar state lokal di-reset tiap ganti catatan.
 export function NoteEditor({ note }: { note: Note }) {
   const updateContent = useNotesStore((s) => s.updateContent);
   const togglePin = useNotesStore((s) => s.togglePin);
@@ -50,52 +50,54 @@ export function NoteEditor({ note }: { note: Note }) {
   };
 
   return (
-    <div className="widget notes-editor">
-      <div className="notes-editor-toolbar">
-        <span>Edited {formatRelativeTime(note.updatedAt)}</span>
+    <>
+      <div className="widget notes-editor">
+        <div className="notes-editor-toolbar">
+          <span>Edited {formatRelativeTime(note.updatedAt)}</span>
 
-        <div className="notes-editor-actions">
-          <button
-            className="icon-button notes-pin"
-            onClick={() => void togglePin(note.id)}
-            aria-pressed={note.pinned}
-            title={note.pinned ? "Unpin note" : "Pin note"}
-          >
-            {note.pinned ? <PinOff size={15} /> : <Pin size={15} />}
-          </button>
+          <div className="notes-editor-actions">
+            <button
+              className="icon-button notes-pin"
+              onClick={() => void togglePin(note.id)}
+              aria-pressed={note.pinned}
+              title={note.pinned ? "Unpin note" : "Pin note"}
+            >
+              {note.pinned ? <PinOff size={15} /> : <Pin size={15} />}
+            </button>
 
-          <button
-            className="notes-delete"
-            onClick={handleDelete}
-            data-confirm={confirmingDelete}
+            <button
+              className="notes-delete"
+              onClick={handleDelete}
+              data-confirm={confirmingDelete}
+            >
+              {confirmingDelete ? "Delete?" : "Delete"}
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          ref={textareaRef}
+          value={note.content}
+          onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
+            updateContent(note.id, event.target.value)
+          }
+          placeholder="Start writing something..."
+          spellCheck={false}
+        />
+
+        <div className="notes-editor-footer">
+          <span>
+            {countWords(note.content)} words · {note.content.length} characters
+          </span>
+          <span
+            className="save-state"
+            data-state={saveState}
+            title={saveState === "error" && error ? error : undefined}
           >
-            {confirmingDelete ? "Delete?" : "Delete"}
-          </button>
+            {SAVE_LABELS[saveState]}
+          </span>
         </div>
       </div>
-
-      <textarea
-        ref={textareaRef}
-        value={note.content}
-        onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
-          updateContent(note.id, event.target.value)
-        }
-        placeholder="Start writing something..."
-        spellCheck={false}
-      />
-
-      <div className="notes-editor-footer">
-        <span>
-          {countWords(note.content)} words · {note.content.length} characters
-        </span>
-        <span
-          className="save-state"
-          data-state={saveState}
-          title={saveState === "error" && error ? error : undefined}
-        >
-          {SAVE_LABELS[saveState]}
-        </span>
-      </div>
-    </div>
+    </>
   );
 }

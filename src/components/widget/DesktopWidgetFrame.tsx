@@ -16,8 +16,7 @@ interface DesktopWidgetFrameProps {
 // - Tombol baru muncul saat kursor di atas widget.
 
 // `data-tauri-drag-region` hanya bekerja di elemen yang diberi atribut, bukan anak-anaknya. 
-// Oleh karena itu CSS mematikan pointer-events pada anak-anak area drag (kecuali tombol)
-// sehingga klik selalu mengenai elemen drag.
+// Oleh karena itu CSS mematikan pointer-events pada anak-anak area drag (kecuali tombol) sehingga klik selalu mengenai elemen drag.
 export function DesktopWidgetFrame({
   title,
   children,
@@ -30,7 +29,7 @@ export function DesktopWidgetFrame({
   useEffect(() => {
     invoke<boolean>("widget_layer")
       .then(setFloating)
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const toggleLayer = () => {
@@ -48,36 +47,38 @@ export function DesktopWidgetFrame({
   };
 
   return (
-    <div
-      className="desktop-widget"
-      data-interactive={interactive}
-      data-tauri-drag-region={interactive ? undefined : true}
-    >
-      <div className="desktop-widget-header" data-tauri-drag-region>
-        <span className="desktop-widget-title">{title}</span>
+    <>
+      <div
+        className="desktop-widget"
+        data-interactive={interactive}
+        data-tauri-drag-region={interactive ? undefined : true}
+      >
+        <div className="desktop-widget-header" data-tauri-drag-region>
+          <span className="desktop-widget-title">{title}</span>
 
-        <div className="desktop-widget-controls">
-          <button
-            className="desktop-widget-button"
-            onClick={toggleLayer}
-            aria-pressed={floating}
-            title={floating ? "Send back to desktop" : "Float above other windows"}
-          >
-            <Layers size={13} />
-          </button>
+          <div className="desktop-widget-controls">
+            <button
+              className="desktop-widget-button"
+              onClick={toggleLayer}
+              aria-pressed={floating}
+              title={floating ? "Send back to desktop" : "Float above other windows"}
+            >
+              <Layers size={13} />
+            </button>
 
-          <button
-            className="desktop-widget-button"
-            onClick={close}
-            title="Close widget"
-            aria-label="Close widget"
-          >
-            <X size={13} />
-          </button>
+            <button
+              className="desktop-widget-button"
+              onClick={close}
+              title="Close widget"
+              aria-label="Close widget"
+            >
+              <X size={13} />
+            </button>
+          </div>
         </div>
-      </div>
 
-      {children}
-    </div>
+        {children}
+      </div>
+    </>
   );
 }

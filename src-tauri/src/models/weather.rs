@@ -34,7 +34,7 @@ pub struct Slot {
     pub temp_c: Option<f64>,
     pub humidity: Option<f64>,
     pub wind_kmh: Option<f64>,
-    pub wind_from: Option<String>, /// Arah dari angin berasal, misalnya "SW".
+    pub wind_from: Option<String>, // Arah dari angin berasal, misalnya "SW".
     pub wind_deg: Option<f64>,
     pub cloud_pct: Option<f64>,
     pub rain_mm: Option<f64>,

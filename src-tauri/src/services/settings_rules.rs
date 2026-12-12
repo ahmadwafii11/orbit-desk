@@ -94,8 +94,7 @@ pub fn clean_wind_unit(value: &str) -> String {
     }
 }
 
-// Kotak persegi layar dalam piksel fisik: (x, y, lebar, tinggi).
-pub type Rect = (i32, i32, u32, u32);
+pub type Rect = (i32, i32, u32, u32); // Kotak persegi layar dalam piksel fisik: (x, y, lebar, tinggi).
 
 // Indeks persegi yang memuat titik, apabila ada.
 pub fn rect_containing(x: i32, y: i32, rects: &[Rect]) -> Option<usize> {

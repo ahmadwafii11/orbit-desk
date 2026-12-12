@@ -22,9 +22,9 @@ pub fn heat_index_c(temp_c: f64, humidity: f64) -> f64 {
     ((hi - 32.0) * 5.0 / 9.0).max(temp_c)
 }
 
-/// Terbit dan terbenam matahari (detik sejak epoch, UTC) untuk tanggal sipil lokal `year-month-day` di koordinat `lat`/`lon` (bujur timur positif).
-/// Rumus "sunrise equation"; akurat sekitar satu-dua menit untuk lintang rendah seperti Indonesia. 
-/// `None` di kutub saat matahari tidak terbit/terbenam.
+// Terbit dan terbenam matahari (detik sejak epoch, UTC) untuk tanggal sipil lokal `year-month-day` di koordinat `lat`/`lon` (bujur timur positif).
+// Rumus "sunrise equation"; akurat sekitar satu-dua menit untuk lintang rendah seperti Indonesia. 
+// `None` di kutub saat matahari tidak terbit/terbenam.
 pub fn sun_times(year: i64, month: u32, day: u32, lat: f64, lon: f64) -> Option<(i64, i64)> {
     let rad = std::f64::consts::PI / 180.0;
 
@@ -59,9 +59,9 @@ pub fn sun_times(year: i64, month: u32, day: u32, lat: f64, lon: f64) -> Option<
     ))
 }
 
-/// Golongan kondisi cuaca untuk memilih ikon. 
-/// Dicocokkan dari teks deskripsi BMKG (Inggris dan Indonesia). 
-/// Urutan pengecekan penting: "Cerah Berawan" harus dicek sebelum "Berawan", dan seterusnya.
+// Golongan kondisi cuaca untuk memilih ikon. 
+// Dicocokkan dari teks deskripsi BMKG (Inggris dan Indonesia). 
+// Urutan pengecekan penting: "Cerah Berawan" harus dicek sebelum "Berawan", dan seterusnya.
 pub fn classify(desc_en: &str, desc_id: &str) -> &'static str {
     let text = format!("{} {}", desc_en, desc_id).to_lowercase();
     let has = |words: &[&str]| words.iter().any(|w| text.contains(w));

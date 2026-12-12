@@ -1,11 +1,7 @@
 interface SparklineProps {
-    values: number[];
-    
-    // Nilai yang dianggap 100% tinggi grafik.
-    max?: number;
-
-    // Jumlah titik penuh; data lebih sedikit untuk dirapatkan ke kanan
-    length?: number;
+  values: number[];
+  max?: number; // Nilai yang dianggap 100% tinggi grafik.
+  length?: number; // Jumlah titik penuh; data lebih sedikit untuk dirapatkan ke kanan
 }
 
 const WIDTH = 100;
@@ -30,14 +26,16 @@ export function Sparkline({ values, max = 100, length = 40 }: SparklineProps) {
   const area = `${offset.toFixed(2)},${HEIGHT} ${points.join(" ")} ${lastX.toFixed(2)},${HEIGHT}`;
 
   return (
-    <svg
-      className="sparkline"
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <polygon className="sparkline-area" points={area} />
-      <polyline className="sparkline-line" points={points.join(" ")} />
-    </svg>
+    <>
+      <svg
+        className="sparkline"
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <polygon className="sparkline-area" points={area} />
+        <polyline className="sparkline-line" points={points.join(" ")} />
+      </svg>
+    </>
   );
 }

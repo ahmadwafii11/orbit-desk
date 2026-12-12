@@ -1,4 +1,4 @@
-/** Cermin dari `src-tauri/src/models/weather.rs`. */
+// Cermin dari `src-tauri/src/models/weather.rs`.
 export interface Place {
   code: string;
   desa: string;

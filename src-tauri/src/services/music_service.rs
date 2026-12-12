@@ -22,8 +22,7 @@ use crate::services::{
     play_queue::PlayQueue,
 };
 
-/// Apabila menekan "previous" setelah lewat detik ini = ulangi lagu, bukan mundur dengan memutar lagu sebelumnya.
-const RESTART_THRESHOLD_MS: u64 = 3_000;
+const RESTART_THRESHOLD_MS: u64 = 3_000; // Apabila menekan "previous" setelah lewat detik ini = ulangi lagu, bukan mundur dengan memutar lagu sebelumnya.
 
 struct Inner {
     folders: Vec<String>,
@@ -33,7 +32,7 @@ struct Inner {
     engine: AudioEngine,
     current: Option<Track>,
     status: PlayerStatus,
-    generation: u64, /// Generasi lagu yang sedang diputar, berguna untuk mengabaikan laporan "selesai" dari lagu yang sudah diganti.
+    generation: u64, // Generasi lagu yang sedang diputar, berguna untuk mengabaikan laporan "selesai" dari lagu yang sudah diganti.
     error: Option<String>,
 }
 
@@ -171,8 +170,8 @@ impl MusicService {
         })
     }
 
-    /// Menambah folder lalu memindai isi dari foldernya. 
-    /// Pemindaian folder dilakukan tanpa memegang kunci, karena dapat makan waktu jika isi file terlalu banyak atau besar.
+    // Menambah folder lalu memindai isi dari foldernya. 
+    // Pemindaian folder dilakukan tanpa memegang kunci, karena dapat makan waktu jika isi file terlalu banyak atau besar.
     pub fn add_folder(&self, path: &str) -> Result<LibraryDto, AppError> {
         let folder = Path::new(path);
         if !folder.is_absolute() {
@@ -294,8 +293,7 @@ impl MusicService {
 
         let shuffle = inner.settings.shuffle;
         if !inner.queue.set(queue, id, shuffle) {
-            // Lagu yang dipilih tidak ada di daftar yang dikirim: putar sendiri.
-            inner.queue.set(vec![id.to_string()], id, shuffle);
+            inner.queue.set(vec![id.to_string()], id, shuffle); // Lagu yang dipilih tidak ada di daftar yang dikirim: putar sendiri.
         }
 
         let result = inner.start_current();

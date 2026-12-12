@@ -99,9 +99,7 @@ export function Segmented<T extends string | number>({
   );
 }
 
-/**
- * Slider yang tampil mulus saat digeser tetapi hanya menyimpan setelah berhenti sebentar (tidak menulis ke disk di setiap gerakan).
- */
+// Slider yang tampil mulus saat digeser tetapi hanya menyimpan setelah berhenti sebentar (tidak menulis ke disk di setiap gerakan).
 export function Slider({
   value,
   min,

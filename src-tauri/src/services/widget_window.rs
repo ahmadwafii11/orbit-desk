@@ -187,9 +187,9 @@ pub fn open(app: &AppHandle, module: &str) -> Result<(), AppError> {
     Ok(())
 }
 
-/// Memindahkan widget ke lapisan atas 
-/// (`floating = true`, mengambang di atas window lain) atau kembali ke lapisan bawah (menempel di desktop).
-/// Dua mode ini saling meniadakan, jadi yang lama dimatikan lebih dulu.
+// Memindahkan widget ke lapisan atas 
+// (`floating = true`, mengambang di atas window lain) atau kembali ke lapisan bawah (menempel di desktop).
+// Dua mode ini saling meniadakan, jadi yang lama dimatikan lebih dulu.
 pub fn set_layer(window: &WebviewWindow, floating: bool) -> Result<(), AppError> {
     if floating {
         window.set_always_on_bottom(false)?;

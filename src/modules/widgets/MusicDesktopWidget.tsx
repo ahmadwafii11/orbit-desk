@@ -28,27 +28,29 @@ export function MusicDesktopWidget() {
   const message = error ?? playerError;
 
   return (
-    <DesktopWidgetFrame title="MUSIC" interactive>
-      <div className="desktop-music-track">
-        <div className="desktop-music-cover">
-          {cover ? (
-            <img src={cover} alt="" draggable={false} />
-          ) : (
-            <Music2 size={20} strokeWidth={1.4} />
-          )}
+    <>
+      <DesktopWidgetFrame title="MUSIC" interactive>
+        <div className="desktop-music-track">
+          <div className="desktop-music-cover">
+            {cover ? (
+              <img src={cover} alt="" draggable={false} />
+            ) : (
+              <Music2 size={20} strokeWidth={1.4} />
+            )}
+          </div>
+
+          <div className="desktop-music-text">
+            <strong>{track ? track.title : "Nothing playing"}</strong>
+            <span>{track ? artistOf(track) : "Press play to start"}</span>
+          </div>
         </div>
 
-        <div className="desktop-music-text">
-          <strong>{track ? track.title : "Nothing playing"}</strong>
-          <span>{track ? artistOf(track) : "Press play to start"}</span>
-        </div>
-      </div>
+        {message && <p className="desktop-music-error">{message}</p>}
 
-      {message && <p className="desktop-music-error">{message}</p>}
-
-      <SeekBar />
-      <PlayerControls />
-      <VolumeControl />
-    </DesktopWidgetFrame>
+        <SeekBar />
+        <PlayerControls />
+        <VolumeControl />
+      </DesktopWidgetFrame>
+    </>
   );
 }

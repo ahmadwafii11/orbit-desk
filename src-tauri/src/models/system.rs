@@ -1,4 +1,4 @@
-//! Tipe data modul System. Cermin dari `src/modules/system/types.ts`.
+//! Tipe data modul System. Cermin dari `src/types/system.ts`.
 use serde::Serialize;
 
 #[derive(Serialize, Clone)]
@@ -15,13 +15,11 @@ pub struct SystemInfo {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CpuStats {
-    /// Pemakaian total, 0-100.
-    pub usage: f32,
-    /// Pemakaian per core/thread, 0-100.
-    pub per_core: Vec<f32>,
+    pub usage: f32, // Pemakaian total, 0-100.
+    pub per_core: Vec<f32>, // Pemakaian per core/thread, 0-100.
 }
 
-/// Semua ukuran dalam byte.
+// Semua ukuran dalam byte.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MemoryStats {
@@ -38,8 +36,7 @@ pub struct DiskStats {
     pub name: String,
     pub mount_point: String,
     pub file_system: String,
-    /// "SSD", "HDD", atau "Unknown".
-    pub kind: &'static str,
+    pub kind: &'static str, // "SSD", "HDD", atau "Unknown".
     pub removable: bool,
     pub total: u64,
     pub available: u64,

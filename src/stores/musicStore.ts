@@ -8,8 +8,7 @@ import type { Library, PlayerSnapshot, RepeatMode } from "../types";
 const STATE_EVENT = "music-state-changed";
 const LIBRARY_EVENT = "music-library-changed";
 
-// Jeda setelah slider volume berhenti digeser sebelum dikirim ke Rust.
-const VOLUME_DELAY_MS = 150;
+const VOLUME_DELAY_MS = 150; // Jeda setelah slider volume berhenti digeser sebelum dikirim ke Rust.
 
 export type LoadState = "idle" | "loading" | "ready" | "error";
 

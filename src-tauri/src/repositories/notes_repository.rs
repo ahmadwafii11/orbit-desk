@@ -16,8 +16,7 @@ use serde::{
 use crate::core::error::AppError;
 use crate::models::notes::Note;
 
-// Versi format file, untuk migrasi di masa depan.
-const FORMAT_VERSION: u32 = 1;
+const FORMAT_VERSION: u32 = 1; // Versi format file, untuk migrasi di masa depan.
 
 #[derive(Deserialize)]
 struct NotesFile {

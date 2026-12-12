@@ -22,14 +22,16 @@ export function PinWidgetButton({ moduleId }: { moduleId: string }) {
   };
 
   return (
-    <button
-      className="pin-button"
-      onClick={open}
-      disabled={busy}
-      title="Show this module as a desktop widget"
-    >
-      <Pin size={13} />
-      {failed ? "Failed to open" : "Pin to desktop"}
-    </button>
+    <>
+      <button
+        className="pin-button"
+        onClick={open}
+        disabled={busy}
+        title="Show this module as a desktop widget"
+      >
+        <Pin size={13} />
+        {failed ? "Failed to open" : "Pin to desktop"}
+      </button>
+    </>
   );
 }

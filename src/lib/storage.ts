@@ -67,7 +67,7 @@ const CATEGORY_BY_EXTENSION = new Map<string, Category>(
   ),
 );
 
-/** "Report.Final.PDF" -> "pdf". Tanpa ekstensi (atau ".bashrc") -> "". */
+// "Report.Final.PDF" -> "pdf". Tanpa ekstensi (atau ".bashrc") -> "".
 export function extensionOf(name: string): string {
   const dot = name.lastIndexOf(".");
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
@@ -83,12 +83,12 @@ export function matchesQuery(entry: StorageEntry, query: string): boolean {
   return q === "" || entry.name.toLowerCase().includes(q);
 }
 
-/** Total ukuran salinan saja: tautan tidak memakai ruang disk app. */
+// Total ukuran salinan saja: tautan tidak memakai ruang disk app.
 export function copiedBytes(items: StorageEntry[]): number {
   return items.reduce((sum, i) => (i.mode === "copy" ? sum + i.size : sum), 0);
 }
 
-/** Folder asal untuk ditampilkan, mis. "/home/me/Documents/a.pdf" -> "/home/me/Documents". */
+// Folder asal untuk ditampilkan, mis. "/home/me/Documents/a.pdf" -> "/home/me/Documents".
 export function parentFolder(path: string): string {
   const index = Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\"));
   return index > 0 ? path.slice(0, index) : path;

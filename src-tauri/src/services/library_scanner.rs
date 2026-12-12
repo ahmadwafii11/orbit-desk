@@ -7,8 +7,7 @@ use lofty::{file::AudioFile, file::TaggedFileExt, picture::PictureType, tag::Acc
 
 use crate::models::music::Track;
 
-// Format file lagu yang dapat diputar oleh decoder bawaan rodio (symphonia).
-const EXTENSIONS: &[&str] = &["mp3", "flac", "ogg", "wav", "m4a"];
+const EXTENSIONS: &[&str] = &["mp3", "flac", "ogg", "wav", "m4a"]; // Format file lagu yang dapat diputar oleh decoder bawaan rodio (symphonia).
 
 // Batas pengaman agar salah memilih folder (misalnya seluruh disk) tidak membuat app menggantung.
 const MAX_DEPTH: usize = 10;

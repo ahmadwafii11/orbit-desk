@@ -66,8 +66,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         const saved = await invoke<Settings>("settings_set", { settings: get().settings });
         lastSaved = saved;
 
-        // Hanya menampilkan jawaban backend apabila tidak terdapat perubahan lebih baru setelahnya; 
-        // kalaupun terdapat perubahan baru, jawaban berikutnya yang akan menyusul.
+        // Hanya menampilkan jawaban backend apabila tidak terdapat perubahan lebih baru setelahnya; kalaupun terdapat perubahan baru, jawaban berikutnya yang akan menyusul.
         if (version === mine) set({ settings: saved, error: null });
       } catch (error) {
         if (version === mine) set({ settings: lastSaved });

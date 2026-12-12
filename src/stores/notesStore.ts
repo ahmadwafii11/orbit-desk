@@ -5,8 +5,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 
 import type { Note } from "../types";
 
-// Jeda setelah ketikan terakhir sebelum note disimpan ke disk.
-const SAVE_DELAY_MS = 600;
+const SAVE_DELAY_MS = 600; // Jeda setelah ketikan terakhir sebelum note disimpan ke disk.
 
 const NOTES_CHANGED_EVENT = "notes-changed";
 

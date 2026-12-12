@@ -78,7 +78,8 @@ export function useSystemStats(intervalOverrideMs?: number) {
   return { stats, error, cpuHistory, memoryHistory };
 }
 
-/** Info statis (OS, hostname, CPU). Dibaca sekali saat mount. */
+// Info statis (OS, hostname, CPU). 
+// Dibaca sekali saat mount.
 export function useSystemInfo() {
   const [info, setInfo] = useState<SystemInfo | null>(null);
 

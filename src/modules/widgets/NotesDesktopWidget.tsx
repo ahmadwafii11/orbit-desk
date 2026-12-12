@@ -28,15 +28,17 @@ function NoteTextarea({ note }: { note: Note }) {
   }, []);
 
   return (
-    <textarea
-      ref={ref}
-      value={note.content}
-      onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
-        updateContent(note.id, event.target.value)
-      }
-      placeholder="Write something..."
-      spellCheck={false}
-    />
+    <>
+      <textarea
+        ref={ref}
+        value={note.content}
+        onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
+          updateContent(note.id, event.target.value)
+        }
+        placeholder="Write something..."
+        spellCheck={false}
+      />
+    </>
   );
 }
 
@@ -52,8 +54,7 @@ export function NotesDesktopWidget() {
   const select = useNotesStore((s) => s.select);
   const create = useNotesStore((s) => s.create);
 
-  // Simpan ketikan yang masih menunggu saat widget kehilangan fokus,
-  // disembunyikan, atau ditutup.
+  // Simpan ketikan yang masih menunggu saat widget kehilangan fokus,disembunyikan, atau ditutup.
   useEffect(() => {
     const flushNow = () => {
       void useNotesStore.getState().flush();
@@ -80,72 +81,74 @@ export function NotesDesktopWidget() {
   };
 
   return (
-    <DesktopWidgetFrame title="NOTES" interactive>
-      <div className="desktop-notes-toolbar">
-        <button
-          className="desktop-notes-button"
-          onClick={() => go(-1)}
-          disabled={notes.length < 2}
-          title="Previous note"
-          aria-label="Previous note"
-        >
-          <ChevronLeft size={14} />
-        </button>
+    <>
+      <DesktopWidgetFrame title="NOTES" interactive>
+        <div className="desktop-notes-toolbar">
+          <button
+            className="desktop-notes-button"
+            onClick={() => go(-1)}
+            disabled={notes.length < 2}
+            title="Previous note"
+            aria-label="Previous note"
+          >
+            <ChevronLeft size={14} />
+          </button>
 
-        <span className="desktop-notes-counter">
-          {note ? `${index + 1} / ${notes.length}` : "No notes"}
-        </span>
+          <span className="desktop-notes-counter">
+            {note ? `${index + 1} / ${notes.length}` : "No notes"}
+          </span>
 
-        <button
-          className="desktop-notes-button"
-          onClick={() => go(1)}
-          disabled={notes.length < 2}
-          title="Next note"
-          aria-label="Next note"
-        >
-          <ChevronRight size={14} />
-        </button>
+          <button
+            className="desktop-notes-button"
+            onClick={() => go(1)}
+            disabled={notes.length < 2}
+            title="Next note"
+            aria-label="Next note"
+          >
+            <ChevronRight size={14} />
+          </button>
 
-        <button
-          className="desktop-notes-button"
-          onClick={() => void create()}
-          title="New note"
-          aria-label="New note"
-        >
-          <Plus size={14} />
-        </button>
-      </div>
-
-      {note ? (
-        <NoteTextarea key={note.id} note={note} />
-      ) : (
-        <div className="desktop-notes-empty">
-          <p>
-            {loadState === "error"
-              ? `Could not load notes: ${error}`
-              : loadState === "ready"
-                ? "No notes yet"
-                : "Loading..."}
-          </p>
-
-          {loadState === "ready" && (
-            <button className="desktop-notes-create" onClick={() => void create()}>
-              Create note
-            </button>
-          )}
+          <button
+            className="desktop-notes-button"
+            onClick={() => void create()}
+            title="New note"
+            aria-label="New note"
+          >
+            <Plus size={14} />
+          </button>
         </div>
-      )}
 
-      <div className="desktop-notes-footer">
-        <span>{note ? `${countWords(note.content)} words` : ""}</span>
-        <span
-          className="save-state"
-          data-state={saveState}
-          title={saveState === "error" && error ? error : undefined}
-        >
-          {SAVE_LABELS[saveState]}
-        </span>
-      </div>
-    </DesktopWidgetFrame>
+        {note ? (
+          <NoteTextarea key={note.id} note={note} />
+        ) : (
+          <div className="desktop-notes-empty">
+            <p>
+              {loadState === "error"
+                ? `Could not load notes: ${error}`
+                : loadState === "ready"
+                  ? "No notes yet"
+                  : "Loading..."}
+            </p>
+
+            {loadState === "ready" && (
+              <button className="desktop-notes-create" onClick={() => void create()}>
+                Create note
+              </button>
+            )}
+          </div>
+        )}
+
+        <div className="desktop-notes-footer">
+          <span>{note ? `${countWords(note.content)} words` : ""}</span>
+          <span
+            className="save-state"
+            data-state={saveState}
+            title={saveState === "error" && error ? error : undefined}
+          >
+            {SAVE_LABELS[saveState]}
+          </span>
+        </div>
+      </DesktopWidgetFrame>
+    </>
   );
 }

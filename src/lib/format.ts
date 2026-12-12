@@ -1,6 +1,7 @@
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
 
-// 1536 -> "1.5 KB". Menggunakan basis 1024.
+// 1536 -> "1.5 KB". 
+// Menggunakan basis 1024.
 export function formatBytes(bytes: number, decimals=1): string {
     if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
 

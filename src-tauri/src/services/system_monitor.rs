@@ -27,8 +27,7 @@ const DISK_REFRESH_INTERVAL: Duration = Duration::from_secs(10);
 
 struct Inner {
     sys: System,
-    /// `None` jika daftar disk gagal dibaca di OS ini.
-    disks: Option<Disks>,
+    disks: Option<Disks>, /// `None` jika daftar disk gagal dibaca di OS ini.
     disk_cache: Vec<DiskStats>,
     disks_refreshed_at: Instant,
 }

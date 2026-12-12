@@ -3,8 +3,7 @@ import { isBlank, summarizeNote } from "../../lib/notes";
 import { useNotesSync } from "../../hooks/useNotesSync";
 
 /**
- * Isi kartu "Quick Notes" di Dashboard: ringkasan catatan teratas
- * (yang disematkan atau terbaru) dan jumlah catatan.
+ * Isi kartu "Quick Notes" di Dashboard: ringkasan catatan teratas (yang disematkan atau terbaru) dan jumlah catatan.
  */
 export function NotesPreview() {
   useNotesSync();

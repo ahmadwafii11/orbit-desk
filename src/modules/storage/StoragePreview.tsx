@@ -5,7 +5,7 @@ import { formatBytes } from "../../lib/format";
 import { copiedBytes } from "../../lib/storage";
 
 
-/** Isi kartu "Temporary Storage" di Dashboard. */
+// Isi kartu "Temporary Storage" di Dashboard.
 export function StoragePreview() {
   useStorageSync();
 

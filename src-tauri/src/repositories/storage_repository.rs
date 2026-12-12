@@ -36,7 +36,7 @@ fn storage_error(context: &str, error: impl std::fmt::Display) -> AppError {
 }
 
 impl StorageRepository {
-    /// `root` = folder storage, misalnya `<app_data>/storage`.
+    // `root` = folder storage, misalnya `<app_data>/storage`.
     pub fn new(root: PathBuf) -> Self {
         Self { root }
     }
@@ -45,7 +45,7 @@ impl StorageRepository {
         self.root.join("index.json")
     }
 
-    /// Folder induk semua salinan.
+    // Folder induk semua salinan.
     pub fn files_dir(&self) -> PathBuf {
         self.root.join("files")
     }

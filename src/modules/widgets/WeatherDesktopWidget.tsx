@@ -28,9 +28,9 @@ import {
 import { DesktopWidgetFrame } from "../../components/widget/DesktopWidgetFrame";
 
 /**
- * Widget cuaca. Hanya menampilkan data (tanpa kontrol), jadi seluruh
- * permukaannya bisa dipakai untuk menggeser. Lokasi diatur dari jendela
- * utama; widget mengikuti lokasi pilihan/bawaan dan menyegarkan diri.
+ * Widget cuaca. 
+ * Hanya menampilkan data (tanpa kontrol), jadi seluruh permukaannya bisa dipakai untuk menggeser. 
+ * Lokasi diatur dari jendela utama; widget mengikuti lokasi pilihan/bawaan dan menyegarkan diri.
  */
 export function WeatherDesktopWidget() {
     useWeatherSync();

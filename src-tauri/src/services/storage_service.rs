@@ -34,8 +34,8 @@ pub struct StorageService {
     counter: AtomicU64,
 }
 
-/// Id dipakai sebagai nama folder (dan indeks bisa saja diedit tangan).
-/// Jadi hanya karakter aman yang diterima.
+// Id dipakai sebagai nama folder (dan indeks bisa saja diedit tangan).
+// Jadi hanya karakter aman yang diterima.
 fn is_safe_id(id: &str) -> bool {
     !id.is_empty()
         && id
@@ -63,7 +63,7 @@ impl StorageService {
         format!("{:x}-{:x}", now_ms(), sequence)
     }
 
-    /// Path absolut item di disk.
+    // Path absolut item di disk.
     fn absolute_path(&self, file: &StoredFile) -> Result<PathBuf, AppError> {
         match file.mode {
             StorageMode::Link => Ok(PathBuf::from(&file.location)),
@@ -92,8 +92,8 @@ impl StorageService {
         }
     }
 
-    /// List item, terbaru di atas. 
-    /// Status `missing` juga akan diperiksa disini.
+    // List item, terbaru di atas. 
+    // Status `missing` juga akan diperiksa disini.
     pub fn list(&self) -> Result<Vec<FileEntry>, AppError> {
         let mut items = self.lock()?.clone();
         items.sort_by(|a, b| b.added_at.cmp(&a.added_at));
@@ -101,9 +101,8 @@ impl StorageService {
         Ok(items.into_iter().map(|file| self.to_entry(file)).collect())
     }
 
-    /// Menambahkan beberapa path sekaligus. 
-    /// Yang gagal dicatat di `skipped`,
-    /// yang lain akan tetap diproses.
+    // Menambahkan beberapa path sekaligus. 
+    // Yang gagal dicatat di `skipped`, yang lain akan tetap diproses.
     pub fn add_paths(&self, paths: Vec<String>, mode: StorageMode) -> Result<AddReport, AppError> {
         let mut added = Vec::new();
         let mut skipped = Vec::new();
@@ -204,8 +203,8 @@ impl StorageService {
         Ok(())
     }
 
-    /// Hapus dari daftar. 
-    /// Salinan ikut dihapus; file asli tidak pernah disentuh.
+    // Hapus dari daftar. 
+    // Salinan ikut dihapus; file asli tidak pernah disentuh.
     pub fn remove(&self, id: &str) -> Result<(), AppError> {
         let removed = {
             let mut items = self.lock()?;
@@ -229,7 +228,7 @@ impl StorageService {
         Ok(())
     }
 
-    /// Path absolut item yang masih ada di disk, siap dibuka.
+    // Path absolut item yang masih ada di disk, siap dibuka.
     pub fn existing_path(&self, id: &str) -> Result<PathBuf, AppError> {
         let file = self
             .lock()?
